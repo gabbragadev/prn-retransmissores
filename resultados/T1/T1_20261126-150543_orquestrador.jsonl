@@ -1,0 +1,11 @@
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:43.937916", "no": "orquestrador", "acao": "teste_inicio", "teste": "T1", "descricao": "Um caminho: executar S R1 R2 e C", "nos": ["S", "R1", "R2", "C"]}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:43.938333", "no": "orquestrador", "acao": "no_iniciado", "papel": "C", "pid": 361}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:43.946158", "no": "orquestrador", "acao": "no_iniciado", "papel": "R2", "pid": 362}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:43.950279", "no": "orquestrador", "acao": "no_iniciado", "papel": "R1", "pid": 363}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:44.951248", "no": "orquestrador", "acao": "no_iniciado", "papel": "S", "pid": 364}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:02.987151", "no": "orquestrador", "acao": "sensor_finalizado"}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:08.487402", "no": "orquestrador", "acao": "teste_fim"}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:08.506345", "no": "orquestrador", "acao": "no_encerrado", "papel": "C"}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:08.506422", "no": "orquestrador", "acao": "no_encerrado", "papel": "R2"}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:08.506442", "no": "orquestrador", "acao": "no_encerrado", "papel": "R1"}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:08.506449", "no": "orquestrador", "acao": "no_encerrado", "papel": "S"}

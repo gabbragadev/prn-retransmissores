@@ -1,0 +1,4 @@
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:17.402882", "no": "C", "acao": "inicio", "origem": null, "sequencia": null, "remetente": null, "proximo": null, "ttl": null, "detalhe": {"porta": 5005, "recebe_de": ["R2", "R4"], "csv": "T7_20261126-150917_leituras_C.csv"}}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:18.410361", "no": "C", "acao": "recepcao", "origem": "S", "sequencia": 1, "remetente": "R2", "proximo": null, "ttl": 0}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:18.410442", "no": "C", "acao": "entrega_unica", "origem": "S", "sequencia": 1, "remetente": "R2", "proximo": null, "ttl": 0, "detalhe": {"temperatura_c": 27.0}}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:23.918117", "no": "C", "acao": "fim", "origem": null, "sequencia": null, "remetente": null, "proximo": null, "ttl": null, "detalhe": {"leituras_unicas": 1, "duplicatas": 0}}

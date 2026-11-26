@@ -1,0 +1,2 @@
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:08:52.335881", "no": "C", "acao": "inicio", "origem": null, "sequencia": null, "remetente": null, "proximo": null, "ttl": null, "detalhe": {"porta": 5005, "recebe_de": ["R2", "R4"], "csv": "T6_20261126-150852_leituras_C.csv"}}
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:09:16.865993", "no": "C", "acao": "fim", "origem": null, "sequencia": null, "remetente": null, "proximo": null, "ttl": null, "detalhe": {"leituras_unicas": 0, "duplicatas": 0}}

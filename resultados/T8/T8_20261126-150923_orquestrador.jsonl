@@ -1,0 +1,17 @@
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:23.931403", "no": "orquestrador", "acao": "teste_inicio", "teste": "T8", "descricao": "(Extra) Validacao: pacotes invalidos e remetentes nao permitidos", "nos": ["R1", "R2", "C"]}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:23.931788", "no": "orquestrador", "acao": "no_iniciado", "papel": "C", "pid": 415}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:23.931976", "no": "orquestrador", "acao": "no_iniciado", "papel": "R2", "pid": 416}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:23.938164", "no": "orquestrador", "acao": "no_iniciado", "papel": "R1", "pid": 417}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:24.938488", "no": "orquestrador", "acao": "injecao", "caso": "JSON malformado", "de": "S", "para": "R1"}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:25.238926", "no": "orquestrador", "acao": "injecao", "caso": "campo ausente (sem ttl)", "de": "S", "para": "R1"}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:25.539347", "no": "orquestrador", "acao": "injecao", "caso": "ttl como texto", "de": "S", "para": "R1"}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:25.839703", "no": "orquestrador", "acao": "injecao", "caso": "temperatura como texto", "de": "S", "para": "R1"}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:26.140104", "no": "orquestrador", "acao": "injecao", "caso": "ttl negativo", "de": "S", "para": "R1"}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:26.440459", "no": "orquestrador", "acao": "injecao", "caso": "destino errado", "de": "S", "para": "R1"}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:26.740804", "no": "orquestrador", "acao": "injecao", "caso": "S enviando direto para C", "de": "S", "para": "C"}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:27.041352", "no": "orquestrador", "acao": "injecao", "caso": "porta desconhecida", "de": "127.0.0.1:44719", "para": "R1"}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:27.341855", "no": "orquestrador", "acao": "injecao", "caso": "pacote valido (seq 8)", "de": "S", "para": "R1"}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:32.842161", "no": "orquestrador", "acao": "teste_fim"}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:32.877699", "no": "orquestrador", "acao": "no_encerrado", "papel": "C"}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:32.877838", "no": "orquestrador", "acao": "no_encerrado", "papel": "R2"}
+{"execucao": "T8_20261126-150923", "horario": "2026-11-26T15:09:32.877863", "no": "orquestrador", "acao": "no_encerrado", "papel": "R1"}

@@ -1,0 +1,52 @@
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:44.977414", "no": "S", "acao": "inicio", "origem": null, "sequencia": null, "remetente": null, "proximo": null, "ttl": null, "detalhe": {"ttl_inicial": 3, "leituras": 10, "intervalo_s": 2.0, "caminhos": ["R1", "R3"], "copias_por_vizinho": 1}}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:44.977494", "no": "S", "acao": "leitura_gerada", "origem": "S", "sequencia": 1, "remetente": null, "proximo": null, "ttl": 3, "detalhe": {"temperatura_c": 24.7}}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:44.977519", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 1, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:44.977594", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 1, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:44.977613", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 1, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:44.977634", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 1, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:46.977826", "no": "S", "acao": "leitura_gerada", "origem": "S", "sequencia": 2, "remetente": null, "proximo": null, "ttl": 3, "detalhe": {"temperatura_c": 29.7}}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:46.977943", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 2, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:46.978019", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 2, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:46.978037", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 2, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:46.978101", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 2, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:48.978319", "no": "S", "acao": "leitura_gerada", "origem": "S", "sequencia": 3, "remetente": null, "proximo": null, "ttl": 3, "detalhe": {"temperatura_c": 31.6}}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:48.978431", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 3, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:48.978501", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 3, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:48.978524", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 3, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:48.978551", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 3, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:50.978740", "no": "S", "acao": "leitura_gerada", "origem": "S", "sequencia": 4, "remetente": null, "proximo": null, "ttl": 3, "detalhe": {"temperatura_c": 26.1}}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:50.978860", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 4, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:50.978927", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 4, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:50.978949", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 4, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:50.978967", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 4, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:52.979197", "no": "S", "acao": "leitura_gerada", "origem": "S", "sequencia": 5, "remetente": null, "proximo": null, "ttl": 3, "detalhe": {"temperatura_c": 28.7}}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:52.979371", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 5, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:52.979445", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 5, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:52.979463", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 5, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:52.979482", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 5, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:54.979655", "no": "S", "acao": "leitura_gerada", "origem": "S", "sequencia": 6, "remetente": null, "proximo": null, "ttl": 3, "detalhe": {"temperatura_c": 32.0}}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:54.979790", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 6, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:54.979860", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 6, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:54.979879", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 6, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:54.979898", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 6, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:56.980077", "no": "S", "acao": "leitura_gerada", "origem": "S", "sequencia": 7, "remetente": null, "proximo": null, "ttl": 3, "detalhe": {"temperatura_c": 31.6}}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:56.980218", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 7, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:56.980288", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 7, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:56.980320", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 7, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:56.980339", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 7, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:58.980525", "no": "S", "acao": "leitura_gerada", "origem": "S", "sequencia": 8, "remetente": null, "proximo": null, "ttl": 3, "detalhe": {"temperatura_c": 30.7}}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:58.980626", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 8, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:58.980709", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 8, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:58.980727", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 8, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:58.980744", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 8, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:00.981045", "no": "S", "acao": "leitura_gerada", "origem": "S", "sequencia": 9, "remetente": null, "proximo": null, "ttl": 3, "detalhe": {"temperatura_c": 31.8}}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:00.981169", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 9, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:00.981239", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 9, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:00.981257", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 9, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:00.981284", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 9, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:02.981457", "no": "S", "acao": "leitura_gerada", "origem": "S", "sequencia": 10, "remetente": null, "proximo": null, "ttl": 3, "detalhe": {"temperatura_c": 30.5}}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:02.981549", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 10, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:02.981613", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 10, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:02.981631", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 10, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:02.981649", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 10, "remetente": null, "proximo": "R3", "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:02.981656", "no": "S", "acao": "fim", "origem": null, "sequencia": null, "remetente": null, "proximo": null, "ttl": null, "detalhe": {"leituras_geradas": 10}}

@@ -1,0 +1,7 @@
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:18.406649", "no": "S", "acao": "inicio", "origem": null, "sequencia": null, "remetente": null, "proximo": null, "ttl": null, "detalhe": {"ttl_inicial": 3, "leituras": 1, "intervalo_s": 2.0, "caminhos": ["R1"], "copias_por_vizinho": 2}}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:18.406721", "no": "S", "acao": "leitura_gerada", "origem": "S", "sequencia": 1, "remetente": null, "proximo": null, "ttl": 3, "detalhe": {"temperatura_c": 27.0}}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:18.406783", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 1, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:18.406837", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 1, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:18.406855", "no": "S", "acao": "envio_tentativa", "origem": "S", "sequencia": 1, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:18.406864", "no": "S", "acao": "envio_aceito", "origem": "S", "sequencia": 1, "remetente": null, "proximo": "R1", "ttl": 2}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:18.406871", "no": "S", "acao": "fim", "origem": null, "sequencia": null, "remetente": null, "proximo": null, "ttl": null, "detalhe": {"leituras_geradas": 1}}

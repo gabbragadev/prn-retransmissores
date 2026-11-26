@@ -1,0 +1,18 @@
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:07:19.863064", "no": "orquestrador", "acao": "teste_inicio", "teste": "T4", "descricao": "Falha de R2 durante a pausa apos a leitura 10", "nos": ["S", "R1", "R2", "R3", "R4", "C"]}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:07:19.863595", "no": "orquestrador", "acao": "no_iniciado", "papel": "C", "pid": 383}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:07:19.863836", "no": "orquestrador", "acao": "no_iniciado", "papel": "R2", "pid": 384}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:07:19.870177", "no": "orquestrador", "acao": "no_iniciado", "papel": "R4", "pid": 385}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:07:19.870478", "no": "orquestrador", "acao": "no_iniciado", "papel": "R1", "pid": 386}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:07:19.878168", "no": "orquestrador", "acao": "no_iniciado", "papel": "R3", "pid": 387}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:07:20.878997", "no": "orquestrador", "acao": "no_iniciado", "papel": "S", "pid": 388}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:07:39.107398", "no": "orquestrador", "acao": "sensor_pausado", "apos_leitura": 10}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:07:41.108498", "no": "orquestrador", "acao": "no_desligado", "papel": "R2"}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:07:41.108594", "no": "orquestrador", "acao": "interrupcao_registrada", "nos_desligados": ["R2"], "detalhe": "nos desligados durante a pausa; sensor retoma na leitura 11"}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:07:42.108933", "no": "orquestrador", "acao": "sensor_retomado", "a_partir_da_leitura": 11}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:08:00.126368", "no": "orquestrador", "acao": "sensor_finalizado"}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:08:05.626851", "no": "orquestrador", "acao": "teste_fim"}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:08:06.146267", "no": "orquestrador", "acao": "no_encerrado", "papel": "C"}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:08:06.182239", "no": "orquestrador", "acao": "no_encerrado", "papel": "R4"}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:08:06.182352", "no": "orquestrador", "acao": "no_encerrado", "papel": "R1"}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:08:06.182375", "no": "orquestrador", "acao": "no_encerrado", "papel": "R3"}
+{"execucao": "T4_20261126-150719", "horario": "2026-11-26T15:08:06.182382", "no": "orquestrador", "acao": "no_encerrado", "papel": "S"}

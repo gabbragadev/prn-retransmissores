@@ -1,0 +1,11 @@
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:17.373472", "no": "orquestrador", "acao": "teste_inicio", "teste": "T7", "descricao": "Pacote repetido: S envia duas copias identicas de uma leitura a R1", "nos": ["S", "R1", "R2", "C"]}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:17.374111", "no": "orquestrador", "acao": "no_iniciado", "papel": "C", "pid": 411}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:17.374525", "no": "orquestrador", "acao": "no_iniciado", "papel": "R2", "pid": 412}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:17.382221", "no": "orquestrador", "acao": "no_iniciado", "papel": "R1", "pid": 413}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:18.383187", "no": "orquestrador", "acao": "no_iniciado", "papel": "S", "pid": 414}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:18.410892", "no": "orquestrador", "acao": "sensor_finalizado"}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:23.911102", "no": "orquestrador", "acao": "teste_fim"}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:23.930237", "no": "orquestrador", "acao": "no_encerrado", "papel": "C"}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:23.930326", "no": "orquestrador", "acao": "no_encerrado", "papel": "R2"}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:23.930350", "no": "orquestrador", "acao": "no_encerrado", "papel": "R1"}
+{"execucao": "T7_20261126-150917", "horario": "2026-11-26T15:09:23.930357", "no": "orquestrador", "acao": "no_encerrado", "papel": "S"}

@@ -1,0 +1,11 @@
+{
+  "host": "127.0.0.1",
+  "nos": {
+    "S":  {"porta": 5000, "recebe_de": [],           "envia_para": ["R1", "R3"]},
+    "R1": {"porta": 5001, "recebe_de": ["S"],        "envia_para": ["R2"]},
+    "R2": {"porta": 5002, "recebe_de": ["R1"],       "envia_para": ["C"]},
+    "R3": {"porta": 5003, "recebe_de": ["S"],        "envia_para": ["R4"]},
+    "R4": {"porta": 5004, "recebe_de": ["R3"],       "envia_para": ["C"]},
+    "C":  {"porta": 5005, "recebe_de": ["R2", "R4"], "envia_para": []}
+  }
+}

@@ -1,0 +1,32 @@
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:43.988297", "no": "R1", "acao": "inicio", "origem": null, "sequencia": null, "remetente": null, "proximo": null, "ttl": null, "detalhe": {"porta": 5001, "recebe_de": ["S"], "envia_para": "R2"}}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:44.977748", "no": "R1", "acao": "recepcao", "origem": "S", "sequencia": 1, "remetente": "S", "proximo": null, "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:44.977859", "no": "R1", "acao": "envio_tentativa", "origem": "S", "sequencia": 1, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:44.977955", "no": "R1", "acao": "envio_aceito", "origem": "S", "sequencia": 1, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:46.978178", "no": "R1", "acao": "recepcao", "origem": "S", "sequencia": 2, "remetente": "S", "proximo": null, "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:46.978287", "no": "R1", "acao": "envio_tentativa", "origem": "S", "sequencia": 2, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:46.978351", "no": "R1", "acao": "envio_aceito", "origem": "S", "sequencia": 2, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:48.978625", "no": "R1", "acao": "recepcao", "origem": "S", "sequencia": 3, "remetente": "S", "proximo": null, "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:48.978707", "no": "R1", "acao": "envio_tentativa", "origem": "S", "sequencia": 3, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:48.978770", "no": "R1", "acao": "envio_aceito", "origem": "S", "sequencia": 3, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:50.979085", "no": "R1", "acao": "recepcao", "origem": "S", "sequencia": 4, "remetente": "S", "proximo": null, "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:50.979173", "no": "R1", "acao": "envio_tentativa", "origem": "S", "sequencia": 4, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:50.979232", "no": "R1", "acao": "envio_aceito", "origem": "S", "sequencia": 4, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:52.979565", "no": "R1", "acao": "recepcao", "origem": "S", "sequencia": 5, "remetente": "S", "proximo": null, "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:52.979656", "no": "R1", "acao": "envio_tentativa", "origem": "S", "sequencia": 5, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:52.979734", "no": "R1", "acao": "envio_aceito", "origem": "S", "sequencia": 5, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:54.979998", "no": "R1", "acao": "recepcao", "origem": "S", "sequencia": 6, "remetente": "S", "proximo": null, "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:54.980087", "no": "R1", "acao": "envio_tentativa", "origem": "S", "sequencia": 6, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:54.980144", "no": "R1", "acao": "envio_aceito", "origem": "S", "sequencia": 6, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:56.980423", "no": "R1", "acao": "recepcao", "origem": "S", "sequencia": 7, "remetente": "S", "proximo": null, "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:56.980538", "no": "R1", "acao": "envio_tentativa", "origem": "S", "sequencia": 7, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:56.980625", "no": "R1", "acao": "envio_aceito", "origem": "S", "sequencia": 7, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:58.980884", "no": "R1", "acao": "recepcao", "origem": "S", "sequencia": 8, "remetente": "S", "proximo": null, "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:58.980984", "no": "R1", "acao": "envio_tentativa", "origem": "S", "sequencia": 8, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:05:58.981062", "no": "R1", "acao": "envio_aceito", "origem": "S", "sequencia": 8, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:00.981369", "no": "R1", "acao": "recepcao", "origem": "S", "sequencia": 9, "remetente": "S", "proximo": null, "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:00.981481", "no": "R1", "acao": "envio_tentativa", "origem": "S", "sequencia": 9, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:00.981555", "no": "R1", "acao": "envio_aceito", "origem": "S", "sequencia": 9, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:02.981786", "no": "R1", "acao": "recepcao", "origem": "S", "sequencia": 10, "remetente": "S", "proximo": null, "ttl": 2}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:02.981859", "no": "R1", "acao": "envio_tentativa", "origem": "S", "sequencia": 10, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:02.981912", "no": "R1", "acao": "envio_aceito", "origem": "S", "sequencia": 10, "remetente": "S", "proximo": "R2", "ttl": 1}
+{"execucao": "T1_20261126-150543", "horario": "2026-11-26T15:06:08.488843", "no": "R1", "acao": "fim", "origem": null, "sequencia": null, "remetente": null, "proximo": null, "ttl": null, "detalhe": {"encaminhados": 10}}

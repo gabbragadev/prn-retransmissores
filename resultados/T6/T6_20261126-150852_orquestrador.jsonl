@@ -1,0 +1,15 @@
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:08:52.284696", "no": "orquestrador", "acao": "teste_inicio", "teste": "T6", "descricao": "TTL insuficiente: todos com TTL inicial 2", "nos": ["S", "R1", "R2", "R3", "R4", "C"]}
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:08:52.285227", "no": "orquestrador", "acao": "no_iniciado", "papel": "C", "pid": 402}
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:08:52.285406", "no": "orquestrador", "acao": "no_iniciado", "papel": "R2", "pid": 403}
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:08:52.294206", "no": "orquestrador", "acao": "no_iniciado", "papel": "R4", "pid": 404}
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:08:52.294455", "no": "orquestrador", "acao": "no_iniciado", "papel": "R1", "pid": 405}
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:08:52.302174", "no": "orquestrador", "acao": "no_iniciado", "papel": "R3", "pid": 406}
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:08:53.303049", "no": "orquestrador", "acao": "no_iniciado", "papel": "S", "pid": 407}
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:09:11.341324", "no": "orquestrador", "acao": "sensor_finalizado"}
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:09:16.841514", "no": "orquestrador", "acao": "teste_fim"}
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:09:16.905644", "no": "orquestrador", "acao": "no_encerrado", "papel": "C"}
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:09:17.371571", "no": "orquestrador", "acao": "no_encerrado", "papel": "R2"}
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:09:17.371714", "no": "orquestrador", "acao": "no_encerrado", "papel": "R4"}
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:09:17.371786", "no": "orquestrador", "acao": "no_encerrado", "papel": "R1"}
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:09:17.371828", "no": "orquestrador", "acao": "no_encerrado", "papel": "R3"}
+{"execucao": "T6_20261126-150852", "horario": "2026-11-26T15:09:17.371842", "no": "orquestrador", "acao": "no_encerrado", "papel": "S"}
