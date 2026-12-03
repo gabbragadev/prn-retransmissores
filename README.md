@@ -17,16 +17,28 @@ Um sensor **S** envia leituras fictícias de temperatura ao coletor **C** por do
 - Python 3.8 ou superior (testado com 3.13). Somente biblioteca padrão, sem dependências externas.
 - Windows, Linux ou macOS. Os seis nós rodam no mesmo computador, em `127.0.0.1`.
 
-## Arquivos
+## Conteúdo do repositório
 
-| Arquivo | Conteúdo |
+```
+prn.py                  código-fonte: um programa para os seis papéis (S, R1 a R4, C)
+config.json             portas e vizinhos de cada nó
+executar_testes.py      executa os testes T1 a T7 (e o extra T8)
+analisar.py             gera a tabela de resultados e o percurso de uma leitura
+resultados/
+  T1/ ... T8/           logs de cada nó (.jsonl), leituras salvas por C (.csv) e eventos do teste
+  tabela_resultados.md  tabela de resultados e conferência com o esperado (também em .csv)
+apresentacao/           slides da apresentação em PDF
+```
+
+| Item pedido no enunciado (seção 11) | Onde está |
 |---|---|
-| `prn.py` | Programa único configurável para os seis papéis (`--papel S, R1, R2, R3, R4, C`) |
-| `config.json` | Portas UDP e tabela de vizinhos (quem recebe de quem e envia para quem) |
-| `executar_testes.py` | Executa T1 a T7 (e o teste extra T8) automaticamente |
-| `analisar.py` | Consolida os logs na tabela de resultados e reconstrói o percurso de uma leitura |
-| `resultados/T*/` | Logs por nó (`.jsonl`), leituras salvas por C (`.csv`) e eventos do orquestrador, um teste por pasta |
-| `resultados/tabela_resultados.md` / `.csv` | Tabela consolidada e conferência com o esperado |
+| Código-fonte | `prn.py`, `executar_testes.py`, `analisar.py` |
+| Configuração dos vizinhos e portas | `config.json` (tabela em [Portas e vizinhos](#portas-e-vizinhos)) |
+| Dependências e versões | [Requisitos](#requisitos): só Python 3.8+, sem bibliotecas externas |
+| Comandos completos | [Como executar](#como-executar) |
+| Logs separados por teste | `resultados/T1/` a `resultados/T7/` |
+| Leituras salvas | `resultados/T*/*_leituras_C.csv` |
+| Tabela de resultados | `resultados/tabela_resultados.md` e [Resultados](#resultados) |
 
 ## Portas e vizinhos
 
