@@ -6,6 +6,7 @@ Consolida os logs de resultados/T*/ em uma tabela e confere com o esperado.
     python analisar.py --percurso T2 5     # reconstroi o percurso da leitura 5 no T2
 """
 
+# Bibliotecas padrao; Counter e defaultdict facilitam contar eventos por no.
 import argparse
 import csv
 import glob
@@ -13,6 +14,7 @@ import json
 import os
 from collections import Counter, defaultdict
 
+# Pasta dos resultados e listas usadas na tabela: nos, retransmissores e motivos de descarte.
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RESULTADOS = os.path.join(AQUI, "resultados")
 NOS = ["S", "R1", "R2", "R3", "R4", "C"]
@@ -21,6 +23,8 @@ MOTIVOS = ["descarte_duplicata", "descarte_ttl", "descarte_ttl_negativo",
            "erro_formato", "erro_remetente", "erro_destino"]
 
 
+# Junta os .jsonl de todos os nos de um teste e ordena pelo horario:
+# a linha do tempo completa do teste.
 def carregar(teste):
     eventos = []
     for arq in glob.glob(os.path.join(RESULTADOS, teste, "*.jsonl")):
@@ -30,27 +34,34 @@ def carregar(teste):
     return eventos
 
 
+# Conta tudo o que aconteceu num teste e monta o resumo usado na tabela.
 def resumir(teste):
     ev = carregar(teste)
     if not ev:
         return None
+    # por_no[no][acao] = quantas vezes aquela acao aconteceu naquele no.
     por_no = defaultdict(Counter)
     for e in ev:
         por_no[e["no"]][e["acao"]] += 1
 
     # Envio aceito pelo socket x recepcao confirmada no log do proximo no
+    # Para cada envio_aceito de X para Y, procura em Y uma recepcao com remetente X e mesma sequencia.
+    # Se nao acha, o pacote saiu mas nao chegou (ex.: enviado a um no desligado).
     recebidos = {(e["no"], e["remetente"], e["sequencia"]) for e in ev if e["acao"] == "recepcao"}
     sem_confirmacao = Counter()
     for e in ev:
         if e["acao"] == "envio_aceito" and (e["proximo"], e["no"], e["sequencia"]) not in recebidos:
             sem_confirmacao[e["no"]] += 1
 
+    # Leituras salvas por C, leituras geradas por S e por qual retransmissor cada uma chegou primeiro.
     entregas = [e for e in ev if e["no"] == "C" and e["acao"] == "entrega_unica"]
     geradas = por_no["S"]["leitura_gerada"]
     seqs = sorted(e["sequencia"] for e in entregas)
     via = Counter(e["remetente"] for e in entregas)
     via_pos10 = Counter(e["remetente"] for e in entregas if e["sequencia"] > 10)
+    # Envios aceitos por no (S, R1, R2, R3, R4).
     envios = {n: por_no[n]["envio_aceito"] for n in ["S"] + RELES}
+    # Resumo do teste. Taxa de entrega = 100 x leituras unicas / leituras geradas (secao 9).
     r = dict(
         teste=teste,
         execucao=ev[0]["execucao"],
@@ -73,6 +84,7 @@ def resumir(teste):
     return r
 
 
+# Lista do que o enunciado espera em cada teste; cada item vira OK ou nao na tabela.
 def checar(r):
     """Compara com o esperado no enunciado. Retorna lista de (descricao, ok)."""
     t, d = r["teste"], r["descartes"]
@@ -124,10 +136,12 @@ def checar(r):
     return c
 
 
+# Transforma {"R1": 10, "R3": 10} em "R1=10, R3=10".
 def fmt_dict(dd):
     return ", ".join(f"{k}={v}" for k, v in dd.items()) or "-"
 
 
+# Monta cada linha da tabela em Markdown (para ler) e em CSV (para planilha).
 def tabela(resumos):
     linhas_md = [
         "| Teste | Geradas | Únicas em C | Duplicatas em C | Taxa de entrega | Envios S/R1/R2/R3/R4 (total) | Envios sem recepção confirmada | Descartes | Conferência |",
@@ -157,6 +171,7 @@ def tabela(resumos):
     return linhas_md, linhas_csv
 
 
+# Mostra, em ordem de horario, todos os eventos de uma leitura em todos os nos (secao 10).
 def percurso(teste, seq):
     ev = [e for e in carregar(teste) if e.get("sequencia") == seq and e["no"] != "orquestrador"]
     if not ev:
@@ -169,6 +184,7 @@ def percurso(teste, seq):
               f"{e['remetente'] or '-':<9} {e['proximo'] or '-':<7} {e['ttl']}")
 
 
+# Com --percurso mostra o caminho de uma leitura; sem argumentos gera a tabela de todos os testes.
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--percurso", nargs=2, metavar=("TESTE", "SEQ"))
@@ -177,10 +193,12 @@ def main():
         percurso(a.percurso[0].upper(), int(a.percurso[1]))
         return
 
+    # Resume cada pasta T* que existir em resultados/.
     testes = sorted(os.path.basename(d) for d in glob.glob(os.path.join(RESULTADOS, "T*")) if os.path.isdir(d))
     resumos = [r for r in (resumir(t) for t in testes) if r]
     md, linhas = tabela(resumos)
 
+    # Lista de conferencia: cada checagem marcada [x] quando bate com o esperado.
     detalhes = ["", "## Conferência com o esperado no enunciado", ""]
     for r in resumos:
         detalhes.append(f"**{r['teste']}** (execução `{r['execucao']}`): entregas por último retransmissor: {fmt_dict(r['via'])}")
@@ -188,6 +206,7 @@ def main():
             detalhes.append(f"- [{'x' if ok else ' '}] {desc}")
         detalhes.append("")
 
+    # Grava tabela_resultados.md e tabela_resultados.csv e mostra o texto no terminal.
     texto = "# Resultados dos testes\n\n" + "\n".join(md) + "\n" + "\n".join(detalhes)
     with open(os.path.join(RESULTADOS, "tabela_resultados.md"), "w", encoding="utf-8") as f:
         f.write(texto)

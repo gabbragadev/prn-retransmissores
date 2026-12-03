@@ -15,18 +15,21 @@ Exemplos:
 Somente biblioteca padrao (Python 3.8+).
 """
 
-import argparse
-import csv
-import json
-import os
-import random
-import signal
-import socket
-import sys
-import time
-from datetime import datetime
+# Todas as bibliotecas abaixo ja vem com o Python; nada precisa ser instalado.
+import argparse                 # le os parametros da linha de comando (--papel, --leituras...)
+import csv                      # grava as leituras salvas pelo coletor
+import json                     # formato do pacote e das linhas de log
+import os                       # caminhos de arquivos e pastas
+import random                   # sorteia a temperatura ficticia
+import signal                   # trata Ctrl+C e o pedido de encerramento
+import socket                   # comunicacao UDP entre os nos
+import sys                      # codigo de saida do programa
+import time                     # espera entre leituras
+from datetime import datetime   # horario de cada evento
 
+# Os cinco campos obrigatorios do pacote (secao 4 do enunciado).
 CAMPOS = ("origem", "destino", "sequencia", "ttl", "temperatura_c")
+# Maior tamanho possivel de um datagrama UDP em IPv4; usado como buffer do recvfrom.
 TAM_MAX = 65507
 
 
@@ -34,11 +37,14 @@ TAM_MAX = 65507
 # Configuracao
 # --------------------------------------------------------------------------
 def carregar_config(caminho):
+    # Le o config.json com as portas e a tabela de vizinhos.
     with open(caminho, encoding="utf-8") as f:
         cfg = json.load(f)
-    host = cfg["host"]
-    nos = cfg["nos"]
+    host = cfg["host"]          # endereco local: todos os nos rodam no mesmo computador
+    nos = cfg["nos"]            # porta, recebe_de e envia_para de cada no
     # (host, porta) -> nome do no, para identificar o remetente de cada salto
+    # Ex.: ("127.0.0.1", 5001) -> "R1". O pacote nao diz quem fez o salto;
+    # isso e descoberto pela porta de origem do datagrama.
     por_endereco = {(host, n["porta"]): nome for nome, n in nos.items()}
     return host, nos, por_endereco
 
@@ -48,33 +54,38 @@ def carregar_config(caminho):
 # --------------------------------------------------------------------------
 class Log:
     def __init__(self, execucao, no, pasta):
-        os.makedirs(pasta, exist_ok=True)
-        self.execucao = execucao
-        self.no = no
+        os.makedirs(pasta, exist_ok=True)       # cria a pasta do teste, se ainda nao existir
+        self.execucao = execucao                # identificador da execucao (ex.: T2_20261126-150608)
+        self.no = no                            # nome do no dono deste log (S, R1, ..., C)
+        # Um arquivo por no e por execucao: <execucao>_<no>.jsonl
         self.caminho = os.path.join(pasta, f"{execucao}_{no}.jsonl")
+        # Modo "a" acrescenta linhas; buffering=1 grava linha a linha.
         self.arq = open(self.caminho, "a", encoding="utf-8", buffering=1)
 
     def evento(self, acao, origem=None, sequencia=None, remetente=None,
                proximo=None, ttl=None, detalhe=None):
+        # Monta um evento com os campos exigidos na secao 9 do enunciado.
         registro = {
             "execucao": self.execucao,
+            # Microssegundos: varios eventos acontecem no mesmo milissegundo.
             "horario": datetime.now().isoformat(timespec="microseconds"),
             "no": self.no,
-            "acao": acao,
-            "origem": origem,
-            "sequencia": sequencia,
-            "remetente": remetente,
-            "proximo": proximo,
-            "ttl": ttl,
+            "acao": acao,               # o que aconteceu (recepcao, envio_aceito, duplicata...)
+            "origem": origem,           # quem gerou a leitura (sempre S)
+            "sequencia": sequencia,     # numero da leitura
+            "remetente": remetente,     # quem fez este salto
+            "proximo": proximo,         # para quem o pacote foi enviado, quando houver
+            "ttl": ttl,                 # TTL do pacote neste evento
         }
-        if detalhe is not None:
+        if detalhe is not None:         # informacao extra opcional (motivo de erro, temperatura...)
             registro["detalhe"] = detalhe
         linha = json.dumps(registro, ensure_ascii=False)
-        self.arq.write(linha + "\n")
-        self.arq.flush()
-        print(linha, flush=True)
+        self.arq.write(linha + "\n")    # uma linha JSON por evento
+        self.arq.flush()                # grava na hora: se o processo cair, nada se perde
+        print(linha, flush=True)        # mostra o evento no terminal do no
 
     def fechar(self):
+        # Fecha o arquivo de log no fim, sem quebrar se ja estiver fechado.
         try:
             self.arq.close()
         except Exception:
@@ -85,6 +96,7 @@ class Log:
 # Socket UDP: mesma porta fixa para envio e recepcao
 # --------------------------------------------------------------------------
 def criar_socket(host, porta):
+    # AF_INET = IPv4; SOCK_DGRAM = UDP (datagramas, sem conexao e sem confirmacao).
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     # No Windows, um envio para porta fechada faz o proximo recvfrom gerar
     # WSAECONNRESET (10054). Desativamos esse comportamento quando possivel.
@@ -93,21 +105,26 @@ def criar_socket(host, porta):
             s.ioctl(socket.SIO_UDP_CONNRESET, False)
         except OSError:
             pass
+    # Prende o socket na porta fixa do no. O mesmo socket envia e recebe,
+    # entao todo pacote sai com esta porta de origem.
     s.bind((host, porta))
     return s
 
 
 def enviar(sock, log, pacote, destino_nome, destino_end, remetente=None):
     """Registra tentativa, envio aceito pelo socket ou erro. Retorna True se aceito."""
-    dados = json.dumps(pacote, ensure_ascii=False).encode("utf-8")
+    dados = json.dumps(pacote, ensure_ascii=False).encode("utf-8")     # pacote -> JSON -> bytes
+    # Campos comuns aos tres registros deste envio.
     args = dict(origem=pacote["origem"], sequencia=pacote["sequencia"],
                 remetente=remetente, proximo=destino_nome, ttl=pacote["ttl"])
-    log.evento("envio_tentativa", **args)
+    log.evento("envio_tentativa", **args)       # 1) antes de enviar
     try:
-        sock.sendto(dados, destino_end)
+        sock.sendto(dados, destino_end)         # envia o datagrama ao proximo no
     except OSError as e:
-        log.evento("envio_erro", detalhe=f"{type(e).__name__}: {e}", **args)
+        log.evento("envio_erro", detalhe=f"{type(e).__name__}: {e}", **args)   # 2) o socket recusou
         return False
+    # 3) O socket aceitou. Isso NAO prova que o pacote chegou: UDP nao confirma.
+    #    A chegada aparece como "recepcao" no log do proximo no.
     log.evento("envio_aceito", **args)
     return True
 
@@ -116,35 +133,41 @@ def enviar(sock, log, pacote, destino_nome, destino_end, remetente=None):
 # Validacao de pacotes recebidos
 # --------------------------------------------------------------------------
 def _eh_int(v):
+    # Em Python, True/False tambem contam como int; aqui so vale inteiro de verdade.
     return isinstance(v, int) and not isinstance(v, bool)
 
 
 def validar(dados):
     """Retorna (pacote, None) se o formato for valido, ou (None, motivo)."""
+    # 1) Precisa ser JSON valido em UTF-8.
     try:
         pacote = json.loads(dados.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as e:
         return None, f"JSON invalido: {e}"
+    # 2) Precisa ser um objeto JSON (dicionario), nao uma lista ou um numero.
     if not isinstance(pacote, dict):
         return None, "pacote nao e um objeto JSON"
+    # 3) Nao pode faltar nenhum dos cinco campos...
     faltando = [c for c in CAMPOS if c not in pacote]
     if faltando:
         return None, f"campos ausentes: {faltando}"
+    # ... nem sobrar campo desconhecido.
     extras = [c for c in pacote if c not in CAMPOS]
     if extras:
         return None, f"campos inesperados: {extras}"
+    # 4) Tipos de cada campo.
     if not isinstance(pacote["origem"], str) or not pacote["origem"]:
         return None, "origem deve ser texto nao vazio"
     if not isinstance(pacote["destino"], str) or not pacote["destino"]:
         return None, "destino deve ser texto nao vazio"
     if not _eh_int(pacote["sequencia"]) or pacote["sequencia"] < 1:
         return None, "sequencia deve ser inteiro >= 1"
-    if not _eh_int(pacote["ttl"]):
+    if not _eh_int(pacote["ttl"]):          # o sinal do TTL e conferido depois, em receber_valido
         return None, "ttl deve ser inteiro"
     t = pacote["temperatura_c"]
     if not (isinstance(t, (int, float)) and not isinstance(t, bool)):
         return None, "temperatura_c deve ser numero"
-    return pacote, None
+    return pacote, None                     # formato valido
 
 
 def receber_valido(sock, log, por_endereco, permitidos):
@@ -154,9 +177,11 @@ def receber_valido(sock, log, por_endereco, permitidos):
     Retorna (pacote, remetente) ou (None, None) se descartado.
     """
     try:
+        # Espera um datagrama (no maximo 0,5 s, pelo settimeout do no).
+        # "end" e o (endereco, porta) de quem mandou.
         dados, end = sock.recvfrom(TAM_MAX)
     except socket.timeout:
-        return None, None
+        return None, None               # nada chegou: o laco do no tenta de novo
     except ConnectionResetError:
         # Aviso ICMP de porta fechada (Windows). Ignora e continua recebendo.
         return None, None
@@ -164,95 +189,110 @@ def receber_valido(sock, log, por_endereco, permitidos):
         log.evento("erro_recepcao", detalhe=f"{type(e).__name__}: {e}")
         return None, None
 
+    # Checagem 1: o remetente (porta de origem) esta na lista recebe_de deste no?
     remetente = por_endereco.get(end)
     if remetente not in permitidos:
         log.evento("erro_remetente", remetente=f"{end[0]}:{end[1]}",
                    detalhe=f"remetente nao permitido (aceita {permitidos})")
         return None, None
 
+    # Checagem 2: formato e tipos dos campos.
     pacote, motivo = validar(dados)
     if pacote is None:
         log.evento("erro_formato", remetente=remetente, detalhe=motivo)
         return None, None
 
+    # Passou nas duas: registra a recepcao (prova de que o pacote chegou a este no).
     ident = dict(origem=pacote["origem"], sequencia=pacote["sequencia"],
                  remetente=remetente, ttl=pacote["ttl"])
     log.evento("recepcao", **ident)
 
+    # Checagem 3: o destino precisa ser o coletor C.
     if pacote["destino"] != "C":
         log.evento("erro_destino", detalhe=f"destino {pacote['destino']!r}", **ident)
         return None, None
+    # Checagem 4: TTL negativo e invalido.
     if pacote["ttl"] < 0:
         log.evento("descarte_ttl_negativo", **ident)
         return None, None
-    return pacote, remetente
+    return pacote, remetente            # pacote valido, pronto para o papel do no
 
 
 # --------------------------------------------------------------------------
 # Papeis
 # --------------------------------------------------------------------------
 def rodar_sensor(a, host, nos, log):
-    sock = criar_socket(host, nos["S"]["porta"])
+    sock = criar_socket(host, nos["S"]["porta"])     # socket na porta fixa de S (5000)
     caminhos = nos["S"]["envia_para"]          # ["R1", "R3"]
-    if a.somente_para:
+    if a.somente_para:                         # usado so no T7: envia apenas para R1
         caminhos = [a.somente_para]
     log.evento("inicio", detalhe={"ttl_inicial": a.ttl_inicial, "leituras": a.leituras,
                                   "intervalo_s": a.intervalo, "caminhos": caminhos,
                                   "copias_por_vizinho": a.copias})
-    rnd = random.Random(a.semente)
-    seq = 0
+    rnd = random.Random(a.semente)             # gerador das temperaturas (semente opcional)
+    seq = 0                                    # a sequencia comeca em 1 (soma antes de usar)
     for i in range(1, a.leituras + 1):
         seq += 1
-        temperatura = round(rnd.uniform(20.0, 35.0), 1)
+        temperatura = round(rnd.uniform(20.0, 35.0), 1)     # temperatura ficticia em graus C
+        # Pacote base com o TTL inicial (3): o valor "antes do primeiro envio".
         base = {"origem": "S", "destino": "C", "sequencia": seq,
                 "ttl": a.ttl_inicial, "temperatura_c": temperatura}
         log.evento("leitura_gerada", origem="S", sequencia=seq, ttl=a.ttl_inicial,
                    detalhe={"temperatura_c": temperatura})
+        # Uma copia por caminho (R1 e R3), com a mesma sequencia e temperatura.
         for viz in caminhos:
-            for _ in range(a.copias):
+            for _ in range(a.copias):          # 1 copia normalmente; 2 no T7
+                # Cada copia sai do sensor com TTL 2 (TTL inicial - 1), como pede o enunciado.
                 copia = dict(base, ttl=a.ttl_inicial - 1)   # copia independente
                 enviar(sock, log, copia, viz, (host, nos[viz]["porta"]))
 
+        # Pausa usada em T3, T4 e T5: depois das duas copias da leitura 10.
         if a.pausa_apos and seq == a.pausa_apos and i < a.leituras:
             log.evento("pausa", sequencia=seq,
                        detalhe="sensor pausado; aguardando retomada")
             if a.arquivo_retomada:
+                # Pelo script de testes: espera o arquivo de retomada aparecer.
                 while not os.path.exists(a.arquivo_retomada):
                     time.sleep(0.2)
             else:
+                # Rodando a mao: espera o ENTER no terminal do sensor.
                 input(f"[S] Pausado apos a leitura {seq}. "
                       "Desligue os nos indicados e pressione ENTER para retomar...")
             log.evento("retomada", sequencia=seq + 1)
             continue          # retoma imediatamente a partir da proxima leitura
 
         if i < a.leituras:
-            time.sleep(a.intervalo)
+            time.sleep(a.intervalo)            # espera 2 s ate a proxima leitura
     log.evento("fim", detalhe={"leituras_geradas": seq})
     sock.close()
 
 
 def rodar_retransmissor(a, host, nos, por_endereco, log):
-    me = nos[a.papel]
-    proximo = me["envia_para"][0]
+    me = nos[a.papel]                          # dados deste no (R1, R2, R3 ou R4)
+    proximo = me["envia_para"][0]              # o unico proximo no do caminho
     destino_end = (host, nos[proximo]["porta"])
     sock = criar_socket(host, me["porta"])
-    sock.settimeout(0.5)
+    sock.settimeout(0.5)                       # acorda a cada 0,5 s para checar se deve parar
     encaminhados = set()                       # identificadores (origem, sequencia)
     log.evento("inicio", detalhe={"porta": me["porta"], "recebe_de": me["recebe_de"],
                                   "envia_para": proximo})
     while not PARAR:
+        # Recebe um pacote ja validado (remetente, formato, destino e TTL >= 0).
         pacote, remetente = receber_valido(sock, log, por_endereco, me["recebe_de"])
         if pacote is None:
-            continue
-        ident = (pacote["origem"], pacote["sequencia"])
+            continue                           # nada chegou ou o pacote foi descartado
+        ident = (pacote["origem"], pacote["sequencia"])     # identificador da leitura
         info = dict(origem=pacote["origem"], sequencia=pacote["sequencia"],
                     remetente=remetente, ttl=pacote["ttl"])
+        # Ja encaminhei esta leitura? Entao e repeticao: descarta.
         if ident in encaminhados:
             log.evento("descarte_duplicata", **info)
             continue
+        # TTL 0: acabaram os saltos permitidos.
         if pacote["ttl"] == 0:
             log.evento("descarte_ttl", detalhe="limite de saltos (TTL 0)", **info)
             continue
+        # Cria a copia de saida com o TTL reduzido em 1 e envia ao proximo no.
         saida = dict(pacote, ttl=pacote["ttl"] - 1)
         if enviar(sock, log, saida, proximo, destino_end, remetente=remetente):
             encaminhados.add(ident)            # so apos o socket aceitar o envio
@@ -262,31 +302,36 @@ def rodar_retransmissor(a, host, nos, por_endereco, log):
 
 def rodar_coletor(a, host, nos, por_endereco, log):
     me = nos["C"]
-    sock = criar_socket(host, me["porta"])
+    sock = criar_socket(host, me["porta"])     # porta fixa de C (5005)
     sock.settimeout(0.5)
     os.makedirs(a.saida, exist_ok=True)
+    # Arquivo CSV com as leituras salvas: <execucao>_leituras_C.csv
     caminho_csv = os.path.join(a.saida, f"{a.execucao}_leituras_C.csv")
     novo = not os.path.exists(caminho_csv)
     arq = open(caminho_csv, "a", newline="", encoding="utf-8", buffering=1)
     w = csv.writer(arq)
-    if novo:
+    if novo:                                   # cabecalho so na primeira vez
         w.writerow(["execucao", "horario", "origem", "sequencia", "temperatura_c",
                     "ttl_recebido", "ultimo_retransmissor"])
-    salvos = set()
-    duplicatas = 0
+    salvos = set()                             # identificadores ja gravados no CSV
+    duplicatas = 0                             # quantas copias repetidas chegaram
     log.evento("inicio", detalhe={"porta": me["porta"], "recebe_de": me["recebe_de"],
                                   "csv": os.path.basename(caminho_csv)})
     while not PARAR:
+        # Mesmas checagens dos retransmissores; aqui so R2 e R4 sao aceitos.
+        # TTL 0 e aceito: e o valor normal de quem chega ao destino.
         pacote, remetente = receber_valido(sock, log, por_endereco, me["recebe_de"])
         if pacote is None:
             continue
         ident = (pacote["origem"], pacote["sequencia"])
         info = dict(origem=pacote["origem"], sequencia=pacote["sequencia"],
                     remetente=remetente, ttl=pacote["ttl"])
+        # Segunda copia da mesma leitura (veio pelo outro caminho): so registra.
         if ident in salvos:
             duplicatas += 1
             log.evento("duplicata", **info)
             continue
+        # Primeira copia: grava no CSV com horario e ultimo retransmissor (R2 ou R4).
         salvos.add(ident)
         horario = datetime.now().isoformat(timespec="microseconds")
         w.writerow([a.execucao, horario, pacote["origem"], pacote["sequencia"],
@@ -300,15 +345,19 @@ def rodar_coletor(a, host, nos, por_endereco, log):
 
 
 # --------------------------------------------------------------------------
+# Os lacos do retransmissor e do coletor rodam enquanto PARAR for False.
 PARAR = False
 
 
 def _parar(*_):
+    # Chamada no Ctrl+C ou no pedido de encerramento: o laco termina na proxima volta,
+    # registra "fim" e fecha os arquivos direito.
     global PARAR
     PARAR = True
 
 
 def main():
+    # Parametros de linha de comando. Os valores padrao sao os do enunciado.
     p = argparse.ArgumentParser(description="No da rede PRN com retransmissores (UDP)")
     p.add_argument("--papel", required=True, choices=["S", "R1", "R2", "R3", "R4", "C"])
     p.add_argument("--execucao", required=True, help="identificador da execucao (vai nos logs e nomes de arquivo)")
@@ -325,6 +374,7 @@ def main():
     p.add_argument("--semente", type=int, default=None, help="semente das temperaturas ficticias")
     a = p.parse_args()
 
+    # Ctrl+C, encerramento do sistema e CTRL_BREAK do Windows chamam _parar.
     signal.signal(signal.SIGINT, _parar)
     signal.signal(signal.SIGTERM, _parar)
     if hasattr(signal, "SIGBREAK"):          # Windows (CTRL_BREAK_EVENT)
@@ -333,6 +383,7 @@ def main():
     host, nos, por_endereco = carregar_config(a.config)
     log = Log(a.execucao, a.papel, a.saida)
     try:
+        # O papel escolhe qual funcao este processo executa.
         if a.papel == "S":
             rodar_sensor(a, host, nos, log)
         elif a.papel == "C":
@@ -340,8 +391,9 @@ def main():
         else:
             rodar_retransmissor(a, host, nos, por_endereco, log)
     finally:
-        log.fechar()
+        log.fechar()                         # fecha o log mesmo se der erro
 
 
+# Executa main() so quando o arquivo e rodado diretamente (python prn.py ...).
 if __name__ == "__main__":
     sys.exit(main())
