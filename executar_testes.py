@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """
-Executa os testes obrigatorios (T1 a T7) e o teste extra de validacao (T8).
+executa os testes obrigatorios (T1 a T7) e o teste extra de validacao (T8).
 
-Cada teste:
+cada teste:
   - limpa a pasta resultados/<TESTE>/ e gera um identificador de execucao novo;
   - inicia os receptores (C, R2, R4, R1, R3) antes do sensor;
   - em T3, T4 e T5 pausa o sensor apos a leitura 10, aguarda as mensagens em
     transito, desliga os nos indicados, registra a interrupcao e retoma na 11;
   - ao final aguarda pelo menos 5 s antes de encerrar os receptores.
 
-Uso:
+uso:
     python executar_testes.py            # todos
     python executar_testes.py T2 T4      # apenas alguns
 """
 
-# Bibliotecas padrao do Python; nada precisa ser instalado.
+# bibliotecas padrao do Python; nada precisa ser instalado.
 # subprocess abre cada no como um processo separado; shutil apaga a pasta do teste anterior.
 import json
 import os
@@ -26,23 +26,23 @@ import sys
 import time
 from datetime import datetime
 
-# Caminhos da pasta do projeto, do prn.py e da pasta de resultados.
+# caminhos da pasta do projeto, do prn.py e da pasta de resultados.
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PRN = os.path.join(AQUI, "prn.py")
 RESULTADOS = os.path.join(AQUI, "resultados")
-# Le o mesmo config.json dos nos para saber o host e as portas (usados no T8).
+# le o mesmo config.json dos nos para saber o host e as portas (usados no T8).
 with open(os.path.join(AQUI, "config.json"), encoding="utf-8") as _f:
     CFG = json.load(_f)
 HOST = CFG["host"]
 PORTA = {n: v["porta"] for n, v in CFG["nos"].items()}
 
-# Todos os nos, e a ordem em que os receptores sobem: do fim do caminho para o comeco,
+# todos os nos, e a ordem em que os receptores sobem: do fim do caminho para o comeco,
 # todos antes do sensor, como pede o enunciado.
 TODOS = ["S", "R1", "R2", "R3", "R4", "C"]
 ORDEM_RECEPTORES = ["C", "R2", "R4", "R1", "R3"]
 
-# Definicao de cada teste: quais nos rodam, parametros do sensor e quem desligar na pausa.
-# Os valores sao os da secao 8 do enunciado.
+# definicao de cada teste: quais nos rodam, parametros do sensor e quem desligar na pausa.
+# os valores sao os da secao 8 do enunciado.
 TESTES = {
     "T1": dict(descricao="Um caminho: executar S R1 R2 e C",
                nos=["S", "R1", "R2", "C"], sensor=["--leituras", "10"]),
@@ -64,12 +64,12 @@ TESTES = {
 }
 
 
-# Horario atual com microssegundos, igual ao dos logs dos nos.
+# horario atual com microssegundos, igual ao dos logs dos nos.
 def agora():
     return datetime.now().isoformat(timespec="microseconds")
 
 
-# Controla os processos de um teste e grava o log do orquestrador.
+# controla os processos de um teste e grava o log do orquestrador.
 class Orquestrador:
     def __init__(self, teste, execucao, pasta):
         self.teste, self.execucao, self.pasta = teste, execucao, pasta
@@ -77,20 +77,20 @@ class Orquestrador:
         self.log = open(os.path.join(pasta, f"{execucao}_orquestrador.jsonl"), "a",
                         encoding="utf-8", buffering=1)
 
-    # Registra no log o que o script fez (no iniciado, desligado, interrupcao...).
+    # registra no log o que o script fez (no iniciado, desligado, interrupcao...).
     def evento(self, acao, **extra):
         reg = {"execucao": self.execucao, "horario": agora(), "no": "orquestrador",
                "acao": acao, **extra}
         self.log.write(json.dumps(reg, ensure_ascii=False) + "\n")
         print(f"  [{reg['horario'][11:23]}] {acao} {extra if extra else ''}")
 
-    # Inicia um no: python prn.py --papel <papel> ... como um processo separado.
+    # inicia um no: python prn.py --papel <papel> ... como um processo separado.
     # A saida na tela e descartada (o log ja tem tudo); erros vao para um arquivo .err.
     def iniciar(self, papel, extra=()):
         cmd = [sys.executable, PRN, "--papel", papel, "--execucao", self.execucao,
                "--saida", self.pasta, *extra]
         kw = {}
-        # No Windows, um grupo de processo proprio permite encerrar o no com CTRL_BREAK.
+        # no Windows, um grupo de processo proprio permite encerrar o no com CTRL_BREAK.
         if os.name == "nt":
             kw["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
         self.procs[papel] = subprocess.Popen(cmd, stdout=subprocess.DEVNULL,
@@ -98,15 +98,15 @@ class Orquestrador:
                                              **kw)
         self.evento("no_iniciado", papel=papel, pid=self.procs[papel].pid)
 
-    # Simula a falha: kill() derruba o processo na hora, como um radio que fica sem bateria.
+    # simula a falha: kill() derruba o processo na hora, como um radio que fica sem bateria.
     def desligar(self, papel):
-        """Simula a queda do no: encerra o processo abruptamente."""
+        """simula a queda do no: encerra o processo abruptamente."""
         p = self.procs.pop(papel)
         p.kill()
         p.wait()
         self.evento("no_desligado", papel=papel)
 
-    # Fim do teste: pede para cada no encerrar com calma (ele registra "fim" e fecha os arquivos);
+    # fim do teste: pede para cada no encerrar com calma (ele registra "fim" e fecha os arquivos);
     # se nao parar em 5 s, encerra a forca.
     def encerrar_todos(self):
         for papel, p in list(self.procs.items()):
@@ -125,7 +125,7 @@ class Orquestrador:
         self.log.close()
 
 
-# Le o log de um no a cada 0,2 s ate aparecer a acao pedida (limite de 120 s).
+# le o log de um no a cada 0,2 s ate aparecer a acao pedida (limite de 120 s).
 # E assim que o script descobre que o sensor pausou depois da leitura 10.
 def esperar_acao(caminho_log, acao, timeout=120):
     fim = time.time() + timeout
@@ -139,11 +139,11 @@ def esperar_acao(caminho_log, acao, timeout=120):
     return False
 
 
-# Teste extra T8 (nao exigido): manda pacotes com problema para mostrar a validacao.
+# teste extra T8 (nao exigido): manda pacotes com problema para mostrar a validacao.
 def injetar_invalidos(o):
     """T8: envia pacotes problematicos para R1 e C e, por fim, um pacote valido."""
     bom = {"origem": "S", "destino": "C", "sequencia": 1, "ttl": 2, "temperatura_c": 25.0}
-    # Cada caso: (nome, conteudo). So o primeiro nao e JSON; os outros tem um campo errado.
+    # cada caso: (nome, conteudo). so o primeiro nao e JSON; os outros tem um campo errado.
     casos = [
         ("JSON malformado", b"{origem: S, ttl: 2"),
         ("campo ausente (sem ttl)", {k: v for k, v in bom.items() if k != "ttl"}),
@@ -152,7 +152,7 @@ def injetar_invalidos(o):
         ("ttl negativo", dict(bom, sequencia=4, ttl=-1)),
         ("destino errado", dict(bom, sequencia=5, destino="X")),
     ]
-    # Usa a porta de S, para que o remetente seja aceito e so o conteudo seja testado
+    # usa a porta de S, para que o remetente seja aceito e so o conteudo seja testado
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     s.bind((HOST, PORTA["S"]))
     for nome, pac in casos:
@@ -160,37 +160,37 @@ def injetar_invalidos(o):
         s.sendto(dados, (HOST, PORTA["R1"]))
         o.evento("injecao", caso=nome, de="S", para="R1")
         time.sleep(0.3)
-    # Remetente nao permitido: S tentando falar direto com C (pula os retransmissores)
+    # remetente nao permitido: S tentando falar direto com C (pula os retransmissores)
     s.sendto(json.dumps(dict(bom, sequencia=6)).encode(), (HOST, PORTA["C"]))
     o.evento("injecao", caso="S enviando direto para C", de="S", para="C")
     time.sleep(0.3)
-    # Remetente desconhecido: porta fora da tabela
+    # remetente desconhecido: porta fora da tabela
     x = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     x.bind((HOST, 0))
     x.sendto(json.dumps(dict(bom, sequencia=7)).encode(), (HOST, PORTA["R1"]))
     o.evento("injecao", caso="porta desconhecida", de=f"{HOST}:{x.getsockname()[1]}", para="R1")
     x.close()
     time.sleep(0.3)
-    # Pacote valido no fim: mostra que os nos continuam funcionando apos os erros
+    # pacote valido no fim: mostra que os nos continuam funcionando apos os erros
     s.sendto(json.dumps(dict(bom, sequencia=8)).encode(), (HOST, PORTA["R1"]))
     o.evento("injecao", caso="pacote valido (seq 8)", de="S", para="R1")
     s.close()
 
 
-# Executa um teste completo, do inicio ao fim.
+# executa um teste completo, do inicio ao fim.
 def executar(teste):
     cfg = TESTES[teste]
     pasta = os.path.join(RESULTADOS, teste)
-    # Cada teste comeca com a pasta limpa (registros reiniciados).
+    # cada teste comeca com a pasta limpa (registros reiniciados).
     shutil.rmtree(pasta, ignore_errors=True)
     os.makedirs(pasta)
-    # Identificador da execucao (ex.: T3_20261126-150633): vai no nome dos arquivos e em cada log.
+    # identificador da execucao (ex.: T3_20261126-150633): vai no nome dos arquivos e em cada log.
     execucao = f"{teste}_{datetime.now().strftime('%Y%m%d-%H%M%S')}"
     print(f"\n=== {teste}: {cfg['descricao']}  (execucao {execucao})")
     o = Orquestrador(teste, execucao, pasta)
     o.evento("teste_inicio", teste=teste, descricao=cfg["descricao"], nos=cfg["nos"])
 
-    # Inicia os receptores antes do sensor.
+    # inicia os receptores antes do sensor.
     for papel in ORDEM_RECEPTORES:
         if papel in cfg["nos"]:
             o.iniciar(papel)
@@ -200,7 +200,7 @@ def executar(teste):
     if cfg.get("injetar"):
         injetar_invalidos(o)
     else:
-        # Parametros do sensor deste teste; nos testes com falha, o sensor espera o arquivo de retomada.
+        # parametros do sensor deste teste; nos testes com falha, o sensor espera o arquivo de retomada.
         extra = list(cfg["sensor"])
         retomada = None
         if cfg.get("desligar"):
@@ -224,11 +224,11 @@ def executar(teste):
             open(retomada, "w").close()
             o.evento("sensor_retomado", a_partir_da_leitura=11)
 
-        # Espera o sensor terminar todas as leituras.
+        # espera o sensor terminar todas as leituras.
         o.procs["S"].wait()
         o.evento("sensor_finalizado")
 
-    # Fim do teste: espera os pacotes pendentes, encerra os nos e limpa arquivos auxiliares.
+    # fim do teste: espera os pacotes pendentes, encerra os nos e limpa arquivos auxiliares.
     time.sleep(5.5)                         # >= 5 s para pacotes pendentes
     o.evento("teste_fim")
     o.encerrar_todos()
@@ -238,7 +238,7 @@ def executar(teste):
             os.remove(caminho)
 
 
-# Roda os testes pedidos na linha de comando (ex.: T2 T4) ou todos.
+# roda os testes pedidos na linha de comando (ex.: T2 T4) ou todos.
 def main():
     pedidos = [t.upper() for t in sys.argv[1:]] or list(TESTES)
     for t in pedidos:
