@@ -180,3 +180,9 @@ Uma linha JSON por evento, em `resultados/<TESTE>/<execucao>_<no>.jsonl`:
 ```
 
 Ações: `inicio`, `leitura_gerada`, `envio_tentativa`, `envio_aceito`, `envio_erro`, `recepcao`, `entrega_unica`, `duplicata`, `descarte_duplicata`, `descarte_ttl`, `descarte_ttl_negativo`, `erro_formato`, `erro_remetente`, `erro_destino`, `erro_recepcao`, `pausa`, `retomada`, `fim`. O orquestrador registra em `<execucao>_orquestrador.jsonl` quando cada nó foi iniciado, desligado e encerrado, e a interrupção durante a pausa.
+
+## Agradecimento
+
+Agradecemos ao professor Rogério pela disciplina de Redes Móveis e por todo o acompanhamento ao longo do semestre. Desejamos um feliz Natal e um próspero Ano Novo!
+
+Gabriel Lucas Pereira Braga e Thays Marques Maciel
