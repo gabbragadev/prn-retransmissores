@@ -27,7 +27,6 @@ analisar.py             gera a tabela de resultados e o percurso de uma leitura
 resultados/
   T1/ ... T8/           logs de cada nó (.jsonl), leituras salvas por C (.csv) e eventos do teste
   tabela_resultados.md  tabela de resultados e conferência com o esperado (também em .csv)
-apresentacao/           slides da apresentação em PDF
 ```
 
 | Item pedido no enunciado (seção 11) | Onde está |
